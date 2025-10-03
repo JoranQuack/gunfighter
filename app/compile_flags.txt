@@ -1,0 +1,11 @@
+-Os 
+-Wall 
+-Wstrict-prototypes 
+-Wextra 
+-Wno-implicit-function-declaration
+-g 
+-I../drivers 
+-I../fonts 
+-I../drivers/avr 
+-I../utils
+-I../app
