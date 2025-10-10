@@ -1,10 +1,8 @@
-/*
-Joran Le Quellec  jle209
-Aiswarya Subash   asu106
-
-06/09/2025
-
-This file contains the main game logic for the project.
+/** @file   game.c
+    @author Joran Le Quellec (jle209)
+    @author Aiswarya Subash  (asu106)
+    @date   06/09/2025
+    @brief  This file contains the main game logic for the shooter game.
 */
 
 #include "../fonts/font5x7_1.h"
