@@ -60,6 +60,16 @@ static void display_player(Player player) {
   pio_config_set(cols[4], PIO_OUTPUT_LOW);
 }
 
+static Player move_player(Player player) {
+  if (navswitch_push_event_p(NAVSWITCH_NORTH) && player.pos > 0)
+    player.pos--;
+
+  if (navswitch_push_event_p(NAVSWITCH_SOUTH) && player.pos < 6)
+    player.pos++;
+
+  return player;
+}
+
 int main(void) {
 
   system_init();
@@ -78,18 +88,9 @@ int main(void) {
 
   while (1) {
     pacer_wait();
-    display_player(player);
-    // tinygl_update();
-    // navswitch_update();
-
-    // if (navswitch_push_event_p(NAVSWITCH_NORTH))
-    //   character++;
-
-    // if (navswitch_push_event_p(NAVSWITCH_SOUTH))
-    //   character--;
-
-    // /* TODO: Transmit the character over IR on a NAVSWITCH_PUSH
-    //    event.  */
+    navswitch_update();
+    player = move_player(player);
+    // /* Transmitting */
     // if (navswitch_push_event_p(NAVSWITCH_PUSH))
     //   ir_uart_putc(character);
 
@@ -99,6 +100,6 @@ int main(void) {
     //     character = received;
     // }
 
-    // display_character(character);
+    display_player(player);
   }
 }
