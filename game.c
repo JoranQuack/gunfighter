@@ -13,6 +13,7 @@
 #include "system.h"
 #include "tinygl.h"
 #include <stdint.h>
+#include <stdio.h>
 
 #define PACER_RATE 500
 #define MESSAGE_RATE 10
@@ -20,6 +21,19 @@
 typedef struct {
   uint8_t pos;
 } Player;
+
+typedef enum { IN, OUT } Direction;
+
+typedef struct {
+  uint8_t x;
+  uint8_t y;
+  Direction direction;
+} Bullet;
+
+static Bullet bullets[5];
+static Player player;
+static bool is_shooting;
+static size_t num_bullets;
 
 /** Define PIO pins driving LED matrix rows.  */
 static const pio_t rows[] = {LEDMAT_ROW1_PIO, LEDMAT_ROW2_PIO, LEDMAT_ROW3_PIO,
@@ -60,20 +74,28 @@ static void display_player(Player player) {
   pio_config_set(cols[4], PIO_OUTPUT_LOW);
 }
 
-static Player move_player(Player player) {
+static void move_player(void) {
   if (navswitch_push_event_p(NAVSWITCH_NORTH) && player.pos > 0)
     player.pos--;
 
   if (navswitch_push_event_p(NAVSWITCH_SOUTH) && player.pos < 6)
     player.pos++;
+}
 
-  return player;
+static void new_bullet(void) {
+  if (navswitch_push_event_p(NAVSWITCH_PUSH) && !is_shooting) {
+    Bullet new_bullet = {.x = 4, .y = player.pos, .direction = OUT};
+    bullets[num_bullets] = new_bullet;
+    num_bullets++;
+  }
 }
 
 int main(void) {
 
   system_init();
-  Player player = {.pos = 3};
+  player.pos = 3;
+  num_bullets = 0;
+  is_shooting = false;
   // tinygl_init(PACER_RATE);
   // tinygl_font_set(&font5x7_1);
   // tinygl_text_speed_set(MESSAGE_RATE);
@@ -89,7 +111,12 @@ int main(void) {
   while (1) {
     pacer_wait();
     navswitch_update();
-    player = move_player(player);
+    move_player();
+
+    new_bullet();
+
+    // printf("%u\n", num_bullets);
+
     // /* Transmitting */
     // if (navswitch_push_event_p(NAVSWITCH_PUSH))
     //   ir_uart_putc(character);
