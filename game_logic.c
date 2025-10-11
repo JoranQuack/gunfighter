@@ -1,0 +1,42 @@
+/** @file   game_logic.c
+    @author Joran Le Quellec (jle209)
+    @author Aiswarya Subash  (asu106)
+    @date   11/10/2025
+    @brief  Game logic module implementation for the shooter game.
+*/
+
+#include "game_logic.h"
+#include "navswitch.h"
+
+// Static game objects are stored in this module!
+static Player player;
+static BulletManager bullet_manager;
+
+void game_logic_init(void) {
+  navswitch_init();
+  player_init(&player);
+  bullet_manager_init(&bullet_manager);
+}
+
+void game_logic_handle_input(void) {
+  navswitch_update();
+
+  // player movement
+  if (navswitch_push_event_p(NAVSWITCH_NORTH)) {
+    player_move_up(&player);
+  }
+  if (navswitch_push_event_p(NAVSWITCH_SOUTH)) {
+    player_move_down(&player);
+  }
+
+  // shooting
+  if (navswitch_push_event_p(NAVSWITCH_PUSH)) {
+    bullet_create(&bullet_manager, player_get_position(&player));
+  }
+}
+
+void game_logic_update_bullets(void) { bullet_update_all(&bullet_manager); }
+
+Player *game_logic_get_player(void) { return &player; }
+
+BulletManager *game_logic_get_bullet_manager(void) { return &bullet_manager; }
