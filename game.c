@@ -5,18 +5,20 @@
     @brief  This file contains the main game logic for the shooter game.
 */
 
-#include "../fonts/font5x7_1.h"
-#include "ir_uart.h"
+// #include "../fonts/font5x7_1.h"
+// #include "ir_uart.h"
 #include "navswitch.h"
 #include "pacer.h"
 #include "pio.h"
 #include "system.h"
+#include "task.h"
 #include "tinygl.h"
 #include <stdint.h>
-#include <stdio.h>
 
-#define PACER_RATE 500
-#define MESSAGE_RATE 10
+/* polling rates (hz)  */
+#define NAVSWITCH_TASK_RATE 100
+#define DISPLAY_TASK_RATE 500
+#define BULLET_TASK_RATE 50
 
 typedef struct {
   uint8_t pos;
@@ -83,50 +85,92 @@ static void move_player(void) {
 }
 
 static void new_bullet(void) {
-  if (navswitch_push_event_p(NAVSWITCH_PUSH) && !is_shooting) {
+  if (navswitch_push_event_p(NAVSWITCH_PUSH) && !is_shooting && num_bullets < 5) {
+    is_shooting = true;
     Bullet new_bullet = {.x = 4, .y = player.pos, .direction = OUT};
     bullets[num_bullets] = new_bullet;
     num_bullets++;
   }
 }
 
-int main(void) {
+static void navswitch_task_init(void) {
+  navswitch_init();
+}
 
-  system_init();
-  player.pos = 3;
+static void navswitch_task(__unused__ void *data) {
+  navswitch_update();
+  move_player();
+  new_bullet();
+}
+
+static void bullet_task_init(void) {
   num_bullets = 0;
   is_shooting = false;
-  // tinygl_init(PACER_RATE);
-  // tinygl_font_set(&font5x7_1);
-  // tinygl_text_speed_set(MESSAGE_RATE);
-  // navswitch_init();
+}
 
-  /* Initialise IR driver. */
-  // ir_uart_init();
-
-  display_start();
-
-  pacer_init(PACER_RATE);
-
-  while (1) {
-    pacer_wait();
-    navswitch_update();
-    move_player();
-
-    new_bullet();
-
-    // printf("%u\n", num_bullets);
-
-    // /* Transmitting */
-    // if (navswitch_push_event_p(NAVSWITCH_PUSH))
-    //   ir_uart_putc(character);
-
-    // if (ir_uart_read_ready_p()) {
-    //   char received = ir_uart_getc();
-    //   if (received >= 'A' && received <= 'Z')
-    //     character = received;
-    // }
-
-    display_player(player);
+static void bullet_task(__unused__ void *data) {
+  for (size_t i = 0; i < num_bullets; i++) {
+    if (bullets[i].direction == OUT) {
+      if (bullets[i].x > 0) {
+        bullets[i].x--;
+      } else {
+        bullets[i].direction = IN;
+      }
+    } else {
+      if (bullets[i].x < 4) {
+        bullets[i].x++;
+      } else {
+        // Remove bullet from array
+        for (size_t j = i; j < num_bullets - 1; j++) {
+          bullets[j] = bullets[j + 1];
+        }
+        num_bullets--;
+        is_shooting = false;
+      }
+    }
   }
+}
+
+static void display_task_init(void) {
+  display_start();
+}
+
+static void display_task(__unused__ void *data) {
+  // Clear display
+  for (int i = 0; i < 7; i++) {
+    pio_output_high(rows[i]);
+  }
+  for (int i = 0; i < 5; i++) {
+    pio_output_high(cols[i]);
+  }
+
+  // player
+  display_player(player);
+
+  // bullets
+  for (size_t i = 0; i < num_bullets; i++) {
+    pio_output_low(rows[bullets[i].y]);
+    pio_output_low(cols[bullets[i].x]);
+  }
+}
+
+int main(void) {
+  task_t tasks[] = {
+    {.func = navswitch_task, .period = TASK_RATE / NAVSWITCH_TASK_RATE},
+    {.func = bullet_task, .period = TASK_RATE / BULLET_TASK_RATE},
+    {.func = display_task, .period = TASK_RATE / DISPLAY_TASK_RATE},
+  };
+
+  system_init();
+
+  // start player in the middle
+  player.pos = 3;
+
+  // Initialize tasks
+  navswitch_task_init();
+  bullet_task_init();
+  display_task_init();
+
+  task_schedule(tasks, ARRAY_SIZE(tasks));
+  return 0;
 }
