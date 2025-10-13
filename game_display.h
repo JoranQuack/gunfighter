@@ -12,7 +12,7 @@
 #include "player.h"
 
 /** Initialize the display */
-void game_display_init(void);
+void game_display_init(int rate);
 
 /** Clear the entire display */
 void game_display_clear(void);

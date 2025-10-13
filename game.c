@@ -33,7 +33,7 @@ static void communication_task(__unused__ void *data) {
   game_logic_handle_communications();
 }
 
-static void display_task_init(void) { game_display_init(); }
+static void display_task_init(void) { game_display_init(DISPLAY_TASK_RATE); }
 
 static void display_task(__unused__ void *data) {
   game_display_update(game_logic_get_player(), game_logic_get_bullet_manager());
