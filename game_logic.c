@@ -22,6 +22,7 @@ void game_logic_init(void) {
 
 void game_logic_handle_input(void) {
   navswitch_update();
+  player_update_timers(&player);
 
   // player movement
   if (navswitch_push_event_p(NAVSWITCH_NORTH)) {
@@ -33,7 +34,11 @@ void game_logic_handle_input(void) {
 
   // shooting
   if (navswitch_push_event_p(NAVSWITCH_PUSH)) {
-    bullet_create(&bullet_manager, player_get_position(&player));
+    if (player_can_shoot(&player)) {
+      if (bullet_create(&bullet_manager, player_get_position(&player))) {
+        player_set_shoot_cooldown(&player);
+      }
+    }
   }
 }
 
