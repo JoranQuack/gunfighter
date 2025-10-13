@@ -6,6 +6,7 @@
 */
 
 #include "game_logic.h"
+#include "game_comms.h"
 #include "navswitch.h"
 
 // Static game objects are stored in this module!
@@ -14,6 +15,7 @@ static BulletManager bullet_manager;
 
 void game_logic_init(void) {
   navswitch_init();
+  game_comms_init();
   player_init(&player);
   bullet_manager_init(&bullet_manager);
 }
