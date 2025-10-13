@@ -13,7 +13,7 @@
 /* polling rates (hz)  */
 #define NAVSWITCH_TASK_RATE 100
 #define DISPLAY_TASK_RATE 500
-#define BULLET_TASK_RATE 50
+#define BULLET_TASK_RATE 25
 #define COMMUNICATION_TASK_RATE 100
 
 static void navswitch_task_init(void);
