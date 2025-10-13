@@ -30,6 +30,18 @@ bool bullet_create(BulletManager *manager, uint8_t start_y) {
   return true;
 }
 
+void bullet_remove(BulletManager *manager, size_t index) {
+  if (!manager || index >= manager->num_bullets) {
+    return;
+  }
+
+  for (size_t i = index; i < manager->num_bullets - 1; i++) {
+    manager->bullets[i] = manager->bullets[i + 1];
+  }
+  manager->num_bullets--;
+  manager->is_shooting = false;
+}
+
 void bullet_update_all(BulletManager *manager) {
   if (!manager) {
     return;
@@ -40,18 +52,16 @@ void bullet_update_all(BulletManager *manager) {
       if (manager->bullets[i].x > BULLET_MIN_X) {
         manager->bullets[i].x--;
       } else {
-        manager->bullets[i].direction = IN;
+        game_comms_send_bullet(manager->bullets[i].y);
+        bullet_remove(manager, i);
+        i--; // Adjust index after removal
       }
     } else {
       if (manager->bullets[i].x < BULLET_MAX_X) {
         manager->bullets[i].x++;
       } else {
-        // Remove bullet from array
-        for (size_t j = i; j < manager->num_bullets - 1; j++) {
-          manager->bullets[j] = manager->bullets[j + 1];
-        }
-        manager->num_bullets--;
-        manager->is_shooting = false;
+        bullet_remove(manager, i);
+        i--; // Adjust index after removal
       }
     }
   }

@@ -38,6 +38,11 @@ void bullet_manager_init(BulletManager *manager);
     @return true if bullet was created successfully, false if failed */
 bool bullet_create(BulletManager *manager, uint8_t start_y);
 
+/** Removes a bullet from the manager
+    @param manager pointer to bullet manager structure
+    @param index index of the bullet to remove */
+void bullet_remove(BulletManager *manager, size_t index);
+
 /** Update all bullet positions
     @param manager pointer to bullet manager structure */
 void bullet_update_all(BulletManager *manager);
