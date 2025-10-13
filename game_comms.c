@@ -10,7 +10,7 @@
 
 void game_comms_init(void) { ir_uart_init(); }
 
-bool game_comms_check_for_data(void) { return ir_uart_readable(); }
+bool game_comms_check_for_data(void) { return ir_uart_read_ready_p(); }
 
 bool game_comms_receive_bullet(uint8_t *y_position) {
   if (!y_position || !game_comms_check_for_data()) {

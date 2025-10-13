@@ -54,14 +54,14 @@ void bullet_update_all(BulletManager *manager) {
       } else {
         game_comms_send_bullet(manager->bullets[i].y);
         bullet_remove(manager, i);
-        i--; // Adjust index after removal
+        // i--; // Adjust index after removal
       }
     } else {
       if (manager->bullets[i].x < BULLET_MAX_X) {
         manager->bullets[i].x++;
       } else {
         bullet_remove(manager, i);
-        i--; // Adjust index after removal
+        // i--; // Adjust index after removal
       }
     }
   }

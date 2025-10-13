@@ -31,6 +31,9 @@ game_display.o: game_display.c game_display.h ../../drivers/avr/system.h ../../d
 game_logic.o: game_logic.c game_logic.h player.h bullet.h ../../drivers/avr/system.h ../../drivers/display.h ../../drivers/ledmat.h ../../utils/font.h ../../utils/tinygl.h
 	$(CC) -c $(CFLAGS) $< -o $@
 
+game_comms.o: game_comms.c game_comms.h ../../drivers/avr/system.h ../../drivers/avr/ir_uart.h
+	$(CC) -c $(CFLAGS) $< -o $@
+
 ir_uart.o: ../../drivers/avr/ir_uart.c ../../drivers/avr/ir_uart.h ../../drivers/avr/pio.h ../../drivers/avr/system.h ../../drivers/avr/timer0.h ../../drivers/avr/usart1.h
 	$(CC) -c $(CFLAGS) $< -o $@
 
@@ -76,7 +79,7 @@ task.o: ../../utils/task.c ../../utils/task.h ../../drivers/avr/system.h ../../d
 
 # Link: create ELF output file from object files.
 
-game.out: game.o player.o bullet.o game_display.o game_logic.o system.o ir_uart.o pio.o prescale.o timer.o timer0.o usart1.o display.o ledmat.o navswitch.o font.o pacer.o tinygl.o task.o
+game.out: game.o player.o bullet.o game_display.o game_logic.o system.o ir_uart.o pio.o prescale.o timer.o timer0.o usart1.o display.o ledmat.o navswitch.o font.o pacer.o tinygl.o task.o game_comms.o
 	$(CC) $(CFLAGS) $^ -o $@ -lm
 	$(SIZE) $@
 
