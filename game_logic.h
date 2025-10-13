@@ -23,6 +23,10 @@ void game_logic_update_bullets(void);
 /** Handle incoming communications (bullets from opponent) */
 void game_logic_handle_communications(void);
 
+/** Send bullet to opponent
+    @param y_position y pos of the bullet */
+void game_logic_bullet_send(uint8_t y_position);
+
 /** Get pointer to the player object
     @return pointer to player struct */
 Player *game_logic_get_player(void);

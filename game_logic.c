@@ -51,6 +51,10 @@ void game_logic_handle_communications(void) {
   }
 }
 
+void game_logic_bullet_send(uint8_t y_position) {
+  game_comms_send_bullet(y_position);
+}
+
 Player *game_logic_get_player(void) { return &player; }
 
 BulletManager *game_logic_get_bullet_manager(void) { return &bullet_manager; }
