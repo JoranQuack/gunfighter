@@ -44,6 +44,13 @@ void game_logic_handle_input(void) {
 
 void game_logic_update_bullets(void) { bullet_update_all(&bullet_manager); }
 
+void game_logic_handle_bullet_hit(uint8_t y_position) {
+  if (y_position == player_get_position(&player)) {
+    // Hit detected
+    player_init(&player); // TODO: Update score, for now just reset player
+  }
+}
+
 void game_logic_handle_communications(void) {
   uint8_t received_y_position;
   if (game_comms_receive_bullet(&received_y_position)) {

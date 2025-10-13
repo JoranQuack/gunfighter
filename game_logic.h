@@ -20,6 +20,9 @@ void game_logic_handle_input(void);
 /** Update bullet */
 void game_logic_update_bullets(void);
 
+/** Handle bullet hit, checking if player is there and updating score */
+void game_logic_handle_bullet_hit(uint8_t y_position);
+
 /** Handle incoming communications (bullets from opponent) */
 void game_logic_handle_communications(void);
 
