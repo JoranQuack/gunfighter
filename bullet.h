@@ -38,6 +38,12 @@ void bullet_manager_init(BulletManager *manager);
     @return true if bullet was created successfully, false if failed */
 bool bullet_create(BulletManager *manager, uint8_t start_y);
 
+/** Create an incoming bullet (from other player)
+    @param manager pointer to bullet manager struct
+    @param y_position y position for the incoming bullet
+    @return true if bullet was created successfully, false if failed */
+bool bullet_create_incoming(BulletManager *manager, uint8_t y_position);
+
 /** Removes a bullet from the manager
     @param manager pointer to bullet manager structure
     @param index index of the bullet to remove */

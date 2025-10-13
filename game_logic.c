@@ -44,6 +44,13 @@ void game_logic_handle_input(void) {
 
 void game_logic_update_bullets(void) { bullet_update_all(&bullet_manager); }
 
+void game_logic_handle_communications(void) {
+  uint8_t received_y_position;
+  if (game_comms_receive_bullet(&received_y_position)) {
+    bullet_create_incoming(&bullet_manager, received_y_position);
+  }
+}
+
 Player *game_logic_get_player(void) { return &player; }
 
 BulletManager *game_logic_get_bullet_manager(void) { return &bullet_manager; }

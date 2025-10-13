@@ -31,6 +31,18 @@ bool bullet_create(BulletManager *manager, uint8_t start_y) {
   return true;
 }
 
+bool bullet_create_incoming(BulletManager *manager, uint8_t y_position) {
+  if (!manager || manager->num_bullets >= MAX_BULLETS) {
+    return false;
+  }
+
+  Bullet incoming_bullet = {
+      .x = BULLET_MIN_X, .y = y_position, .direction = IN};
+  manager->bullets[manager->num_bullets] = incoming_bullet;
+  manager->num_bullets++;
+  return true;
+}
+
 void bullet_remove(BulletManager *manager, size_t index) {
   if (!manager || index >= manager->num_bullets) {
     return;

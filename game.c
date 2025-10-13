@@ -14,10 +14,12 @@
 #define NAVSWITCH_TASK_RATE 100
 #define DISPLAY_TASK_RATE 500
 #define BULLET_TASK_RATE 50
+#define COMMUNICATION_TASK_RATE 100
 
 static void navswitch_task_init(void);
 static void navswitch_task(__unused__ void *data);
 static void bullet_task(__unused__ void *data);
+static void communication_task(__unused__ void *data);
 static void display_task_init(void);
 static void display_task(__unused__ void *data);
 
@@ -26,6 +28,10 @@ static void navswitch_task_init(void) { game_logic_init(); }
 static void navswitch_task(__unused__ void *data) { game_logic_handle_input(); }
 
 static void bullet_task(__unused__ void *data) { game_logic_update_bullets(); }
+
+static void communication_task(__unused__ void *data) {
+  game_logic_handle_communications();
+}
 
 static void display_task_init(void) { game_display_init(); }
 
@@ -37,6 +43,8 @@ int main(void) {
   task_t tasks[] = {
       {.func = navswitch_task, .period = TASK_RATE / NAVSWITCH_TASK_RATE},
       {.func = bullet_task, .period = TASK_RATE / BULLET_TASK_RATE},
+      {.func = communication_task,
+       .period = TASK_RATE / COMMUNICATION_TASK_RATE},
       {.func = display_task, .period = TASK_RATE / DISPLAY_TASK_RATE},
   };
 

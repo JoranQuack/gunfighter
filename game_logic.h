@@ -20,6 +20,9 @@ void game_logic_handle_input(void);
 /** Update bullet */
 void game_logic_update_bullets(void);
 
+/** Handle incoming communications (bullets from opponent) */
+void game_logic_handle_communications(void);
+
 /** Get pointer to the player object
     @return pointer to player struct */
 Player *game_logic_get_player(void);
