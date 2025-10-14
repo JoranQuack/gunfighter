@@ -7,21 +7,23 @@
 
 #include "game_comms.h"
 #include "ir_uart.h"
+#include <stdint.h>
 
 void game_comms_init(void) { ir_uart_init(); }
 
 bool game_comms_check_for_data(void) { return ir_uart_read_ready_p(); }
 
-bool game_comms_receive_bullet(uint8_t *y_position) {
-  if (!y_position || !game_comms_check_for_data()) {
+bool game_comms_receive(CommType *type, uint8_t *value) {
+  if (!type || !value || !game_comms_check_for_data()) {
     return false;
   }
-
-  *y_position = ir_uart_getc();
+  *type = ir_uart_getc();
+  *value = ir_uart_getc();
   return true;
 }
 
-bool game_comms_send_bullet(uint8_t y_position) {
-  ir_uart_putc(y_position);
+bool game_comms_send(CommType type, uint8_t value) {
+  ir_uart_putc(type);
+  ir_uart_putc(value);
   return true;
 }

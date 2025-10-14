@@ -12,6 +12,9 @@
 #include <stddef.h>
 #include <stdint.h>
 
+/** Type of communication  */
+typedef enum { Ready, Go, BulletPos, Hit, Stop } CommType;
+
 /** Initialize the communication module */
 void game_comms_init(void);
 
@@ -19,14 +22,16 @@ void game_comms_init(void);
     @return true if data received, false otherwise */
 bool game_comms_check_for_data(void);
 
-/** Receive bullet data
-    @param y_position pointer to store received Y position
+/** Receive any data
+    @param type pointer to store the type of communication
+    @param value pointer to store received value
     @return true if data received successfully, false otherwise */
-bool game_comms_receive_bullet(uint8_t *y_position);
+bool game_comms_receive(CommType *type, uint8_t *value);
 
-/** Send bullet data
-    @param y_position Y position of the bullet to send
+/** Send any data
+    @param type type of communcation
+    @param value value to send, can include: bullet position, score, etc.
     @return true if data sent successfully, false otherwise */
-bool game_comms_send_bullet(uint8_t y_position);
+bool game_comms_send(CommType type, uint8_t value);
 
 #endif
