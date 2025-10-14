@@ -11,6 +11,7 @@
 #define BULLET_START_X 4
 #define BULLET_MIN_X 0
 #define BULLET_MAX_X 4
+#define BULLET_MAX_Y 6
 
 void bullet_manager_init(BulletManager *manager) {
   if (manager) {
@@ -65,7 +66,7 @@ void bullet_update_all(BulletManager *manager) {
       if (manager->bullets[i].x > BULLET_MIN_X) {
         manager->bullets[i].x--;
       } else {
-        game_logic_bullet_send(manager->bullets[i].y);
+        game_logic_bullet_send(BULLET_MAX_Y - manager->bullets[i].y);
         bullet_remove(manager, i);
         i--; // Adjust index after removal
       }
