@@ -11,6 +11,9 @@
 #include "bullet.h"
 #include "player.h"
 
+/** Enum to define what state the game is in currently */
+typedef enum { Start, InGame, ShowScores, End } GameState;
+
 /** Initialize the game logic module */
 void game_logic_init(void);
 
