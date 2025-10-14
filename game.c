@@ -16,16 +16,12 @@
 #define BULLET_TASK_RATE 25
 #define COMMUNICATION_TASK_RATE 100
 
-static void game_logic_task_init(void);
-static void game_logic_task(__unused__ void *data);
-static void bullet_task(__unused__ void *data);
-static void communication_task(__unused__ void *data);
-static void display_task_init(void);
-static void display_task(__unused__ void *data);
-
-static void game_logic_task_init(void) { game_logic_init(); }
-
 static void game_logic_task(__unused__ void *data) {
+  static bool init = false;
+  if (!init) {
+    game_logic_init();
+    init = true;
+  }
   game_logic_handle_input();
 }
 
@@ -35,10 +31,21 @@ static void communication_task(__unused__ void *data) {
   game_logic_handle_communications();
 }
 
-static void display_task_init(void) { game_display_init(DISPLAY_TASK_RATE); }
-
 static void display_task(__unused__ void *data) {
-  game_display_update(game_logic_get_player(), game_logic_get_bullet_manager());
+  GameState state = game_logic_get_state();
+
+  static bool init = false;
+  if (!init) {
+    game_display_init(DISPLAY_TASK_RATE);
+    init = true;
+  }
+
+  if (state == InGame) {
+    // Normal game display
+    game_display_update(game_logic_get_player(),
+                        game_logic_get_bullet_manager());
+  }
+  // Start and ShowScores states handle own display updates
 }
 
 int main(void) {
@@ -51,11 +58,6 @@ int main(void) {
   };
 
   system_init();
-
-  // Initialize tasks
-  game_logic_task_init();
-  display_task_init();
-
   task_schedule(tasks, ARRAY_SIZE(tasks));
   return 0;
 }

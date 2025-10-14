@@ -41,4 +41,23 @@ Player *game_logic_get_player(void);
     @return pointer to bullet manager struct */
 BulletManager *game_logic_get_bullet_manager(void);
 
+/** Get current game state
+    @return current game state */
+GameState game_logic_get_state(void);
+
+/** Get current player score
+    @return player score */
+uint8_t game_logic_get_score(void);
+
+/** Get opponent score
+    @return opponent score */
+uint8_t game_logic_get_opponent_score(void);
+
+/** Check if game should end (someone reached winning score)
+    @return true if game should end, false otherwise */
+bool game_logic_should_end_game(void);
+
+/** Restart the entire game (reset scores and return to start) */
+void game_logic_restart_game(void);
+
 #endif
