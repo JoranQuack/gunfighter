@@ -8,7 +8,6 @@
 #include "bullet.h"
 #include "game_logic.h"
 
-#define BULLET_START_X 4
 #define BULLET_MIN_X 0
 #define BULLET_MAX_X 4
 #define BULLET_MAX_Y 6
@@ -26,7 +25,7 @@ bool bullet_create(BulletManager *manager, uint8_t start_y) {
   }
 
   manager->is_shooting = true;
-  Bullet new_bullet = {.x = BULLET_START_X, .y = start_y, .direction = OUT};
+  Bullet new_bullet = {.x = BULLET_MAX_X, .y = start_y, .direction = OUT};
   manager->bullets[manager->num_bullets] = new_bullet;
   manager->num_bullets++;
   return true;
