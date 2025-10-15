@@ -1,8 +1,10 @@
-/** @file   bullet.h
+/** @file   game_comms.c
     @author Joran Le Quellec (jle209)
     @author Aiswarya Subash  (asu106)
     @date   13/10/2025
     @brief  Communication module implementation for the shooter game.
+            Provides an abstraction layer over IR UART for game-specific
+            communication including synchronization, bullet data, and scoring.
 */
 
 #include "game_comms.h"

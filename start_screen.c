@@ -3,17 +3,20 @@
     @author Aiswarya Subash  (asu106)
     @date   15/10/2025
     @brief  Start screen module implementation for the shooter game.
+            Manages the initial sync, ready-up sequence, LED feedback, and
+            transition to game state.
 */
 
 #include "start_screen.h"
 #include "game_comms.h"
+#include "game_config.h"
 #include "game_display.h"
 #include "led.h"
 #include "navswitch.h"
 
-static StartScreenState state;
-static bool opponent_ready;
-static bool self_ready;
+static StartScreenState state; /** Current start screen state */
+static bool opponent_ready;    /** Whether opponent has signaled ready */
+static bool self_ready;        /** Whether local player is ready */
 
 void start_screen_init(void) {
   led_init();
@@ -58,9 +61,7 @@ bool start_screen_handle_input(void) {
       // Transition to ready state
       state = START_SHOWING_READY;
       self_ready = true;
-
-      //  show "READY"
-      game_display_set_message("READY");
+      game_display_set_message(MSG_READY);
 
       // Send ready signal to opponent
       game_comms_send(Ready, 0);
@@ -91,5 +92,5 @@ void start_screen_reset(void) {
   self_ready = false;
   led_set(LED1, false);
 
-  game_display_set_message("START");
+  game_display_set_message(MSG_START);
 }

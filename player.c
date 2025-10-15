@@ -3,14 +3,12 @@
     @author Aiswarya Subash  (asu106)
     @date   11/10/2025
     @brief  Player module implementation for the shooter game.
+            Manages player position within screen boundaries, movement controls,
+            and shooting cooldown timing to prevent rapid fire.
 */
 
 #include "player.h"
-
-#define PLAYER_MIN_POS 0
-#define PLAYER_MAX_POS 6
-#define PLAYER_START_POS 3
-#define SHOOT_COOLDOWN_TICKS 50 // 0.5 seconds
+#include "game_config.h"
 
 void player_init(Player *player) {
   if (player) {
@@ -47,6 +45,6 @@ bool player_can_shoot(const Player *player) {
 
 void player_set_shoot_cooldown(Player *player) {
   if (player) {
-    player->shoot_cooldown_timer = SHOOT_COOLDOWN_TICKS;
+    player->shoot_cooldown_timer = PLAYER_SHOOT_COOLDOWN_TICKS;
   }
 }

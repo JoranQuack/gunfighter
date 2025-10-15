@@ -3,14 +3,14 @@
     @author Aiswarya Subash  (asu106)
     @date   11/10/2025
     @brief  Bullet module implementation for the shooter game.
+            Handles bullet creation, movement, boundary detection, and collision
+            events. Manages both outgoing bullets (fired by player) and incoming
+            bullets (received from opponent via IR communication).
 */
 
 #include "bullet.h"
+#include "game_config.h"
 #include "game_logic.h"
-
-#define BULLET_MIN_X 0
-#define BULLET_MAX_X 4
-#define BULLET_MAX_Y 6
 
 void bullet_manager_init(BulletManager *manager) {
   if (manager) {
@@ -48,6 +48,7 @@ void bullet_remove(BulletManager *manager, size_t index) {
     return;
   }
 
+  // Shift remaining bullets down
   for (size_t i = index; i < manager->num_bullets - 1; i++) {
     manager->bullets[i] = manager->bullets[i + 1];
   }
@@ -62,17 +63,21 @@ void bullet_update_all(BulletManager *manager) {
 
   for (size_t i = 0; i < manager->num_bullets; i++) {
     if (manager->bullets[i].direction == OUT) {
+      // Outgoing bullet: move towards opponent
       if (manager->bullets[i].x > BULLET_MIN_X) {
         manager->bullets[i].x--;
       } else {
+        // Bullet reached left edge - send to opponent
         game_logic_bullet_send(BULLET_MAX_Y - manager->bullets[i].y);
         bullet_remove(manager, i);
         i--; // Adjust index after removal
       }
     } else {
+      // Incoming bullet: move towards player
       if (manager->bullets[i].x < BULLET_MAX_X) {
         manager->bullets[i].x++;
       } else {
+        // Bullet reached right edge - check for player hit
         game_logic_handle_bullet_hit(manager->bullets[i].y);
         bullet_remove(manager, i);
         i--; // Adjust index after removal

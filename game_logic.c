@@ -3,26 +3,27 @@
     @author Aiswarya Subash  (asu106)
     @date   11/10/2025
     @brief  Game logic module implementation for the shooter game.
+            Central coordinator for all game systems including state management,
+            input processing, bullet handling, communication, and score tracking
 */
 
 #include "game_logic.h"
 #include "bullet.h"
 #include "end_screen.h"
 #include "game_comms.h"
+#include "game_config.h"
 #include "game_display.h"
 #include "navswitch.h"
 #include "score_screen.h"
 #include "start_screen.h"
 #include <stdint.h>
 
-#define WINNING_SCORE 10
-
-// Static game objects are stored in this module!
-static Player player;
-static BulletManager bullet_manager;
-static GameState game_state;
-static uint8_t my_score;
-static uint8_t opponent_score;
+/* Static game objects - all main game state is stored in this module */
+static Player player;                /** The local player object */
+static BulletManager bullet_manager; /** Manager for all bullets */
+static GameState game_state;         /** Current game state */
+static uint8_t my_score;             /** Local player's score */
+static uint8_t opponent_score;       /** Opponent player's score */
 
 void game_logic_init(void) {
   navswitch_init();
@@ -101,7 +102,7 @@ void game_logic_handle_bullet_hit(uint8_t y_position) {
   if (y_position == player_get_position(&player)) {
     // Hit detected
     game_state = ShowScores;
-    opponent_score += 2;
+    opponent_score += POINTS_PER_HIT;
     game_comms_send(Hit, my_score);
     score_screen_init(my_score, false);
   }
@@ -121,13 +122,14 @@ void game_logic_handle_communications(void) {
     }
     break;
   case Hit:
-    // I hit the opponent - add 2 points to my score
-    my_score += 2;
+    // I hit the opponent
+    my_score += POINTS_PER_HIT;
     opponent_score = value;
     game_state = ShowScores;
     score_screen_init(my_score, true);
     break;
   default:
+    // Ignore other communication types
     break;
   }
 }

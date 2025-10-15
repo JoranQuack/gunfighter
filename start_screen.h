@@ -3,6 +3,7 @@
     @author Aiswarya Subash  (asu106)
     @date   15/10/2025
     @brief  Start screen module for the shooter game.
+            Manages the initial game state where players ready up
 */
 
 #ifndef START_SCREEN_H
@@ -10,29 +11,35 @@
 
 #include <stdbool.h>
 
-/** State of the start screen */
+/** State enumeration for the start screen progression */
 typedef enum {
-  START_SHOWING_START,   // Showing "START" text
-  START_SHOWING_READY,   // Showing "READY" text with blue LED
-  START_WAITING_OPPONENT // Waiting for opponent to be ready
+  START_SHOWING_START,   /**< Displaying "START" text, waiting for input */
+  START_SHOWING_READY,   /**< Displaying "READY" text after player input */
+  START_WAITING_OPPONENT /**< Waiting for opponent to become ready */
 } StartScreenState;
 
-/** Initialize the start screen */
+/** Initialise the start screen subsystem
+    @post LED is initialised and turned off, screen shows START message,
+          ready states are reset to false */
 void start_screen_init(void);
 
-/** Update the start screen (call regularly)
-    @return true if ready to transition to game, false otherwise */
+/** Update the start screen state and handle communications
+    @return true if both players are ready and game should begin
+    @post Processes incoming ready/go signals, updates LED state,
+          sends go signal when both players ready */
 bool start_screen_update(void);
 
-/** Handle input for start screen
-    @return true if state changed, false otherwise */
+/** Handle navigation switch input for start screen
+    @return true if screen state changed due to input
+    @post Player may transition to ready state and send ready signal */
 bool start_screen_handle_input(void);
 
 /** Get current start screen state
-    @return current start screen state */
+    @return current state enumeration value */
 StartScreenState start_screen_get_state(void);
 
-/** Reset start screen to initial state */
+/** Reset start screen to initial state for game restart
+    @post All ready flags cleared, LED off, back to START display */
 void start_screen_reset(void);
 
 #endif
