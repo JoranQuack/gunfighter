@@ -8,9 +8,6 @@
 #ifndef GAME_DISPLAY_H
 #define GAME_DISPLAY_H
 
-#include "bullet.h"
-#include "player.h"
-
 /** Initialize the display */
 void game_display_init(int rate);
 
@@ -22,8 +19,8 @@ void game_display_player(void);
     @param manager pointer to bullet manager struct */
 void game_display_bullets(void);
 
-/** Set the display to game mode and update the player and bullets */
-void game_display_set_game(Player player, BulletManager manager);
+/** Set the display to game mode */
+void game_display_set_game(void);
 
 /** Set the display to message mode and update the message */
 void game_display_set_message(char *message);

@@ -22,12 +22,11 @@ static BulletManager bullet_manager;
 static GameState game_state;
 static uint8_t my_score;
 static uint8_t opponent_score;
-static char message[12] = "START";
 
 void game_logic_init(void) {
   navswitch_init();
   game_comms_init();
-  start_screen_init(message);
+  start_screen_init();
   player_init(&player);
   bullet_manager_init(&bullet_manager);
   game_state = Start;
@@ -59,10 +58,11 @@ void game_logic_handle_input(void) {
     }
   } else if (game_state == Start) {
     // Handle start screen input
-    start_screen_handle_input(message);
+    start_screen_handle_input();
     if (start_screen_update()) {
       // Both players ready
       game_state = InGame;
+      game_display_set_game();
     }
   } else if (game_state == ShowScores) {
     score_screen_handle_input();
@@ -143,8 +143,6 @@ uint8_t game_logic_get_score(void) { return my_score; }
 
 uint8_t game_logic_get_opponent_score(void) { return opponent_score; }
 
-char *game_logic_get_message(void) { return message; }
-
 bool game_logic_should_end_game(void) {
   return (my_score >= WINNING_SCORE || opponent_score >= WINNING_SCORE);
 }
@@ -155,5 +153,5 @@ void game_logic_restart_game(void) {
   game_state = Start;
   player_init(&player);
   bullet_manager_init(&bullet_manager);
-  start_screen_reset(message);
+  start_screen_reset();
 }

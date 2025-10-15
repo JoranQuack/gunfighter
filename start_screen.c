@@ -7,24 +7,20 @@
 
 #include "start_screen.h"
 #include "game_comms.h"
+#include "game_display.h"
 #include "led.h"
 #include "navswitch.h"
-#include <string.h>
 
 static StartScreenState state;
 static bool opponent_ready;
 static bool self_ready;
 
-void start_screen_init(char *message) {
+void start_screen_init(void) {
   led_init();
 
   state = START_SHOWING_START;
   opponent_ready = false;
   self_ready = false;
-
-  // show "START"
-
-  strcpy(message, "START");
 
   // Turn off LED initially
   led_set(LED1, false);
@@ -44,7 +40,7 @@ bool start_screen_update(void) {
   return (self_ready && opponent_ready);
 }
 
-bool start_screen_handle_input(char *message) {
+bool start_screen_handle_input(void) {
   navswitch_update();
 
   if (navswitch_push_event_p(NAVSWITCH_PUSH)) {
@@ -55,7 +51,7 @@ bool start_screen_handle_input(char *message) {
       self_ready = true;
 
       //  show "READY"
-      strcpy(message, "READY");
+      game_display_set_message("READY");
 
       // Turn on blue LED (we only have LED1, so use that)
       led_set(LED1, true);
@@ -83,11 +79,11 @@ bool start_screen_handle_input(char *message) {
 
 StartScreenState start_screen_get_state(void) { return state; }
 
-void start_screen_reset(char *message) {
+void start_screen_reset(void) {
   state = START_SHOWING_START;
   opponent_ready = false;
   self_ready = false;
   led_set(LED1, false);
 
-  strcpy(message, "START");
+  game_display_set_message("START");
 }

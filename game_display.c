@@ -12,16 +12,16 @@
 #include "player.h"
 #include "tinygl.h"
 
-#define MESSAGE_RATE 50
+#define MESSAGE_RATE 20
 
 static bool messageMode = true;
-static bool isUpdated = false;
 
 void game_display_init(int rate) {
   tinygl_init(rate);
   tinygl_font_set(&font5x7_1);
   tinygl_text_speed_set(MESSAGE_RATE);
   tinygl_text_mode_set(TINYGL_TEXT_MODE_SCROLL);
+  game_display_set_message("START");
 }
 
 void game_display_player(void) {
@@ -41,20 +41,19 @@ void game_display_bullets(void) {
   }
 }
 
-void game_display_set_message_mode(bool mode) {
-  messageMode = mode;
-  isUpdated = false;
+void game_display_set_message(char *message) {
+  messageMode = true;
+  if (messageMode) {
+    tinygl_clear();
+    tinygl_text(message);
+  }
 }
 
-void game_display_update(void) {
-  tinygl_clear();
+void game_display_set_game(void) { messageMode = false; }
 
-  if (messageMode) {
-    if (!isUpdated) {
-      tinygl_text(game_logic_get_message());
-      isUpdated = true;
-    }
-  } else {
+void game_display_update(void) {
+  if (!messageMode) {
+    tinygl_clear();
     game_display_player();
     game_display_bullets();
   }
