@@ -6,40 +6,52 @@
 */
 
 #include "game_display.h"
+#include "../fonts/font5x7_1.h"
+#include "bullet.h"
+#include "game_logic.h"
+#include "player.h"
 #include "tinygl.h"
 
-void game_display_init(int rate) { tinygl_init(rate); }
+#define PACER_RATE 500
+#define MESSAGE_RATE 50
 
-void game_display_clear(void) { tinygl_clear(); }
+static bool messageMode = true;
 
-void game_display_player(const Player *player) {
-  if (!player) {
-    return;
-  }
+void game_display_init(int rate) {
+  tinygl_init(rate);
+  tinygl_init(PACER_RATE);
+  tinygl_font_set(&font5x7_1);
+  tinygl_text_speed_set(MESSAGE_RATE);
+  tinygl_text_mode_set(TINYGL_TEXT_MODE_SCROLL);
+}
 
-  uint8_t pos = player_get_position(player);
+void game_display_player(void) {
+  uint8_t pos = player_get_position(game_logic_get_player());
 
   // Player is always in right column (x=4)
   tinygl_pixel_set(tinygl_point(4, pos), 1);
 }
 
-void game_display_bullets(const BulletManager *manager) {
-  if (!manager) {
-    return;
-  }
-
-  size_t bullet_count = bullet_get_count(manager);
+void game_display_bullets(void) {
+  size_t bullet_count = bullet_get_count(game_logic_get_bullet_manager());
   for (size_t i = 0; i < bullet_count; i++) {
-    const Bullet *bullet = bullet_get(manager, i);
+    const Bullet *bullet = bullet_get(game_logic_get_bullet_manager(), i);
     if (bullet && bullet->x < TINYGL_WIDTH && bullet->y < TINYGL_HEIGHT) {
       tinygl_pixel_set(tinygl_point(bullet->x, bullet->y), 1);
     }
   }
 }
 
-void game_display_update(const Player *player, const BulletManager *manager) {
+void game_display_set_message_mode(bool mode) { messageMode = mode; }
+
+void game_display_update(void) {
   tinygl_clear();
-  game_display_player(player);
-  game_display_bullets(manager);
+
+  if (messageMode) {
+    tinygl_text(game_logic_get_message());
+  } else {
+    game_display_player();
+    game_display_bullets();
+  }
   tinygl_update();
 }

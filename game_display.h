@@ -14,20 +14,21 @@
 /** Initialize the display */
 void game_display_init(int rate);
 
-/** Clear the entire display */
-void game_display_clear(void);
-
 /** Display the player at their current position
     @param player pointer to player struct */
-void game_display_player(const Player *player);
+void game_display_player(void);
 
 /** Display all bullets
     @param manager pointer to bullet manager struct */
-void game_display_bullets(const BulletManager *manager);
+void game_display_bullets(void);
 
-/** Complete display update - clears screen and renders all game objects
-    @param player pointer to player struct
-    @param manager pointer to bullet manager struct */
-void game_display_update(const Player *player, const BulletManager *manager);
+/** Set the display to game mode and update the player and bullets */
+void game_display_set_game(Player player, BulletManager manager);
+
+/** Set the display to message mode and update the message */
+void game_display_set_message(char *message);
+
+/** Complete display update - clears screen and renders all game objects */
+void game_display_update(void);
 
 #endif

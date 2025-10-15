@@ -32,20 +32,13 @@ static void communication_task(__unused__ void *data) {
 }
 
 static void display_task(__unused__ void *data) {
-  GameState state = game_logic_get_state();
-
   static bool init = false;
   if (!init) {
     game_display_init(DISPLAY_TASK_RATE);
     init = true;
   }
-
-  if (state == InGame) {
-    // Normal game display
-    game_display_update(game_logic_get_player(),
-                        game_logic_get_bullet_manager());
-  }
-  // Start and ShowScores states handle own display updates
+  game_display_set_message(" HELLO");
+  game_display_update();
 }
 
 int main(void) {

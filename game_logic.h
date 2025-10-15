@@ -53,6 +53,9 @@ uint8_t game_logic_get_score(void);
     @return opponent score */
 uint8_t game_logic_get_opponent_score(void);
 
+/** Get message string */
+char *game_logic_get_message(void);
+
 /** Check if game should end (someone reached winning score)
     @return true if game should end, false otherwise */
 bool game_logic_should_end_game(void);
