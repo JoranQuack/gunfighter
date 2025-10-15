@@ -6,7 +6,7 @@
 */
 
 #include "game_display.h"
-#include "../fonts/font5x7_1.h"
+#include "../fonts/font5x5_1.h"
 #include "bullet.h"
 #include "game_logic.h"
 #include "player.h"
@@ -18,10 +18,11 @@ static bool messageMode = true;
 
 void game_display_init(int rate) {
   tinygl_init(rate);
-  tinygl_font_set(&font5x7_1);
+  tinygl_font_set(&font5x5_1);
   tinygl_text_speed_set(MESSAGE_RATE);
   tinygl_text_mode_set(TINYGL_TEXT_MODE_SCROLL);
-  game_display_set_message("START");
+  tinygl_text_dir_set(TINYGL_TEXT_DIR_ROTATE);
+  game_display_set_message(" START");
 }
 
 void game_display_player(void) {
