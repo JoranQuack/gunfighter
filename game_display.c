@@ -11,10 +11,12 @@
 #include "game_logic.h"
 #include "player.h"
 #include "tinygl.h"
+#include <stdio.h>
 
 #define MESSAGE_RATE 20
 
 static bool messageMode = true;
+static char print_message[16];
 
 void game_display_init(int rate) {
   tinygl_init(rate);
@@ -22,7 +24,7 @@ void game_display_init(int rate) {
   tinygl_text_speed_set(MESSAGE_RATE);
   tinygl_text_mode_set(TINYGL_TEXT_MODE_SCROLL);
   tinygl_text_dir_set(TINYGL_TEXT_DIR_ROTATE);
-  game_display_set_message(" START");
+  game_display_set_message("START");
 }
 
 void game_display_player(void) {
@@ -46,7 +48,8 @@ void game_display_set_message(char *message) {
   messageMode = true;
   if (messageMode) {
     tinygl_clear();
-    tinygl_text(message);
+    snprintf(print_message, sizeof(print_message), " %s", message);
+    tinygl_text(print_message);
   }
 }
 

@@ -51,7 +51,7 @@ bool start_screen_handle_input(void) {
       self_ready = true;
 
       //  show "READY"
-      game_display_set_message(" READY");
+      game_display_set_message("READY");
 
       // Turn on blue LED (we only have LED1, so use that)
       led_set(LED1, true);
@@ -85,5 +85,5 @@ void start_screen_reset(void) {
   self_ready = false;
   led_set(LED1, false);
 
-  game_display_set_message(" START");
+  game_display_set_message("START");
 }

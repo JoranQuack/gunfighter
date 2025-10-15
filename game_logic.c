@@ -9,6 +9,7 @@
 #include "bullet.h"
 #include "end_screen.h"
 #include "game_comms.h"
+#include "game_display.h"
 #include "navswitch.h"
 #include "score_screen.h"
 #include "start_screen.h"
@@ -65,9 +66,8 @@ void game_logic_handle_input(void) {
       game_display_set_game();
     }
   } else if (game_state == ShowScores) {
-    score_screen_handle_input();
     if (score_screen_update()) {
-      // Both players ready
+      // ready to continue
       if (game_logic_should_end_game()) {
         game_state = End;
         bool i_won = (my_score >= WINNING_SCORE);
@@ -75,6 +75,7 @@ void game_logic_handle_input(void) {
       } else {
         // Continue game
         game_state = InGame;
+        game_display_set_game();
         player_init(&player);
         bullet_manager_init(&bullet_manager);
       }
