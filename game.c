@@ -37,7 +37,6 @@ static void display_task(__unused__ void *data) {
     game_display_init(DISPLAY_TASK_RATE);
     init = true;
   }
-  game_display_set_message(" HELLO");
   game_display_update();
 }
 
