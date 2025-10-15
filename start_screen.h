@@ -18,7 +18,7 @@ typedef enum {
 } StartScreenState;
 
 /** Initialize the start screen */
-void start_screen_init(void);
+void start_screen_init(char *message);
 
 /** Update the start screen (call regularly)
     @return true if ready to transition to game, false otherwise */
@@ -26,7 +26,7 @@ bool start_screen_update(void);
 
 /** Handle input for start screen
     @return true if state changed, false otherwise */
-bool start_screen_handle_input(void);
+bool start_screen_handle_input(char *message);
 
 /** Get current start screen state
     @return current start screen state */

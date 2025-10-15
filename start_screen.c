@@ -6,26 +6,30 @@
 */
 
 #include "start_screen.h"
+#include "../fonts/font5x7_1.h"
 #include "game_comms.h"
 #include "led.h"
 #include "navswitch.h"
 #include "tinygl.h"
+#include <string.h>
+
+#define PACER_RATE 500
+#define MESSAGE_RATE 50
 
 static StartScreenState state;
 static bool opponent_ready;
 static bool self_ready;
 
-void start_screen_init(void) {
+void start_screen_init(char *message) {
   led_init();
+
   state = START_SHOWING_START;
   opponent_ready = false;
   self_ready = false;
 
-  // Clear display and show "START"
-  tinygl_clear();
-  tinygl_text_mode_set(TINYGL_TEXT_MODE_SCROLL);
-  tinygl_text_dir_set(TINYGL_TEXT_DIR_ROTATE);
-  tinygl_text("START");
+  // show "START"
+
+  strcpy(message, "START");
 
   // Turn off LED initially
   led_set(LED1, false);
@@ -48,7 +52,7 @@ bool start_screen_update(void) {
   return (self_ready && opponent_ready);
 }
 
-bool start_screen_handle_input(void) {
+bool start_screen_handle_input(char *message) {
   navswitch_update();
 
   if (navswitch_push_event_p(NAVSWITCH_PUSH)) {
@@ -58,8 +62,8 @@ bool start_screen_handle_input(void) {
       state = START_SHOWING_READY;
       self_ready = true;
 
-      // Update display to show "READY"
-      tinygl_clear();
+      //  show "READY"
+      strcpy(message, "READY");
       tinygl_text("READY");
 
       // Turn on blue LED (we only have LED1, so use that)
