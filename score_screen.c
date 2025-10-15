@@ -7,9 +7,9 @@
 
 #include "score_screen.h"
 #include "game_comms.h"
+#include "game_display.h"
 #include "led.h"
 #include "navswitch.h"
-#include "tinygl.h"
 #include <stdio.h>
 
 static ScoreScreenState state;
@@ -27,12 +27,8 @@ void score_screen_init(uint8_t player_score) {
   // Format score text
   snprintf(score_text, sizeof(score_text), "%d", my_score);
 
-  // Clear display and show scores
-  tinygl_clear();
-  tinygl_text_mode_set(TINYGL_TEXT_MODE_SCROLL);
-  tinygl_text_dir_set(TINYGL_TEXT_DIR_ROTATE);
-  tinygl_text(score_text);
-
+  // show scores
+  game_display_set_message(score_text);
   // Turn off LED
   led_set(LED1, false);
 }
@@ -49,7 +45,6 @@ bool score_screen_update(void) {
     }
   }
 
-  tinygl_update();
   return (state == SCORE_BOTH_READY);
 }
 
@@ -61,8 +56,7 @@ bool score_screen_handle_input(void) {
       state = SCORE_READY_TO_CONTINUE;
       self_ready = true;
 
-      tinygl_clear();
-      tinygl_text("READY");
+      game_display_set_message("READY");
       led_set(LED1, true);
       game_comms_send(Ready, 0);
 
@@ -87,6 +81,5 @@ void score_screen_reset(uint8_t player_score) {
 
   // Update score text
   snprintf(score_text, sizeof(score_text), "%d", my_score);
-  tinygl_clear();
-  tinygl_text(score_text);
+  game_display_set_message(score_text);
 }

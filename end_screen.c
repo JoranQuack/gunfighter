@@ -6,6 +6,7 @@
 */
 
 #include "end_screen.h"
+#include "game_display.h"
 #include "led.h"
 #include "navswitch.h"
 #include "tinygl.h"
@@ -28,13 +29,9 @@ void end_screen_init(bool i_won) {
     led_set(LED1, false);
   }
 
-  // Clear display and show end text
-  tinygl_clear();
-  tinygl_text_mode_set(TINYGL_TEXT_MODE_SCROLL);
-  tinygl_text_dir_set(TINYGL_TEXT_DIR_ROTATE);
-  tinygl_text(end_text);
+  //  show end text
+  game_display_set_message(end_text);
 }
-
 bool end_screen_update(void) {
   tinygl_update();
   return restart_requested;
