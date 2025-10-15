@@ -33,11 +33,16 @@ bool start_screen_update(void) {
   if (game_comms_receive(&type, &value)) {
     if (type == Ready) {
       opponent_ready = true;
+      led_set(LED1, true);
     }
   }
 
   // Return true if both players are ready
-  return (self_ready && opponent_ready);
+  if (self_ready && opponent_ready) {
+    led_set(LED1, false);
+    return true;
+  }
+  return false;
 }
 
 bool start_screen_handle_input(void) {
@@ -52,9 +57,6 @@ bool start_screen_handle_input(void) {
 
       //  show "READY"
       game_display_set_message("READY");
-
-      // Turn on blue LED (we only have LED1, so use that)
-      led_set(LED1, true);
 
       // Send ready signal to opponent
       game_comms_send(Ready, 0);
