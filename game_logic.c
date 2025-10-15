@@ -13,6 +13,7 @@
 #include "game_comms.h"
 #include "game_config.h"
 #include "game_display.h"
+#include "led.h"
 #include "navswitch.h"
 #include "score_screen.h"
 #include "start_screen.h"
@@ -63,6 +64,7 @@ void game_logic_handle_input(void) {
     start_screen_handle_input();
     if (start_screen_update()) {
       // Both players ready
+      led_set(LED1, false);
       game_state = InGame;
       game_display_set_game();
     }

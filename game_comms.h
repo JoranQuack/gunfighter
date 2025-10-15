@@ -17,7 +17,6 @@
 /** Enumeration of communication message types */
 typedef enum {
   Ready,     /** Player ready signal during start sequence */
-  Go,        /** Both players ready, start game signal */
   BulletPos, /** Bullet position data transmission */
   Hit        /** Hit confirmation with score data */
 } CommType;

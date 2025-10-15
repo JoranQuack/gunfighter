@@ -37,16 +37,11 @@ bool start_screen_update(void) {
     if (type == Ready) {
       opponent_ready = true;
       led_set(LED1, true);
-    } else if (type == Go) {
-      self_ready = true;
-      opponent_ready = true;
     }
   }
 
   // Return true if both players are ready
   if (self_ready && opponent_ready) {
-    led_set(LED1, false);
-    game_comms_send(Go, 0);
     return true;
   }
   return false;
