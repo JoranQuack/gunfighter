@@ -21,7 +21,7 @@ static bool self_ready;        /** Whether local player is ready */
 void start_screen_init(void) {
   led_init();
 
-  state = START_SHOWING_START;
+  state = ShowStart;
   opponent_ready = false;
   self_ready = false;
 
@@ -57,26 +57,18 @@ bool start_screen_handle_input(void) {
 
   if (navswitch_push_event_p(NAVSWITCH_PUSH)) {
     switch (state) {
-    case START_SHOWING_START:
+    case ShowStart:
       // Transition to ready state
-      state = START_SHOWING_READY;
+      state = ShowReady;
       self_ready = true;
       game_display_set_message(MSG_READY);
 
       // Send ready signal to opponent
       game_comms_send(Ready, 0);
 
-      if (opponent_ready) {
-        state = START_WAITING_OPPONENT;
-      }
       return true;
 
-    case START_SHOWING_READY:
-      // Already ready, no action needed
-      break;
-
-    case START_WAITING_OPPONENT:
-      // Already ready, waiting for opponent
+    default:
       break;
     }
   }
@@ -84,10 +76,8 @@ bool start_screen_handle_input(void) {
   return false;
 }
 
-StartScreenState start_screen_get_state(void) { return state; }
-
 void start_screen_reset(void) {
-  state = START_SHOWING_START;
+  state = ShowStart;
   opponent_ready = false;
   self_ready = false;
   led_set(LED1, false);

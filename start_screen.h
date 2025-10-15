@@ -13,9 +13,8 @@
 
 /** State enumeration for the start screen progression */
 typedef enum {
-  START_SHOWING_START,   /**< Displaying "START" text, waiting for input */
-  START_SHOWING_READY,   /**< Displaying "READY" text after player input */
-  START_WAITING_OPPONENT /**< Waiting for opponent to become ready */
+  ShowStart, /**< Displaying "START" text, waiting for input */
+  ShowReady  /**< Displaying "READY" text after player input */
 } StartScreenState;
 
 /** Initialise the start screen subsystem
