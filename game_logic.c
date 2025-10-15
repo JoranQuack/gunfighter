@@ -101,7 +101,8 @@ void game_logic_handle_bullet_hit(uint8_t y_position) {
   if (y_position == player_get_position(&player)) {
     // Hit detected
     game_state = ShowScores;
-    game_comms_send(Hit, 0);
+    opponent_score += 2;
+    game_comms_send(Hit, my_score);
     score_screen_init(my_score);
   }
 }
@@ -122,6 +123,7 @@ void game_logic_handle_communications(void) {
   case Hit:
     // I hit the opponent - add 2 points to my score
     my_score += 2;
+    opponent_score = value;
     game_state = ShowScores;
     score_screen_init(my_score);
     break;
