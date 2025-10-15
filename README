@@ -1,6 +1,6 @@
 # ENCE260-25 Project: Shooter Game
 
-A two-player shooter game implemented in C for the ATmega32u2 microcontroller. 
+A two-player shooter game implemented in C for the ATmega32u2 microcontroller.
 
 ## Authors
 - Joran Le Quellec (jle209)
@@ -35,13 +35,15 @@ Players should hold each board with the IR interface facing away from them, and 
 ├── game_logic.c/h      # Core game logic and state management
 ├── game_display.c/h    # Display handling and rendering
 ├── game_comms.c/h      # IR communication between devices
+├── game_config.h       # Centralised configuration constants
 ├── player.c/h          # Player movement and state management
 ├── bullet.c/h          # Bullet physics and management
 ├── start_screen.c/h    # Start screen with ready-up functionality
 ├── score_screen.c/h    # Score display between rounds
 ├── end_screen.c/h      # End game screen with restart option
 ├── Makefile            # Build configuration for AVR
-└── README.md           # This file
+├── compile_flags.txt   # Compiler flags for development tools
+└── README              # This file
 ```
 
 ## Build Instructions
@@ -79,4 +81,3 @@ make program
     - Status LED
 - USB mini-B cable
 - Computer capable of interfacing with DFU programmer to flash to device
-
