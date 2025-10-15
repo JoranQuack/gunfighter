@@ -33,6 +33,6 @@ bool start_screen_handle_input(char *message);
 StartScreenState start_screen_get_state(void);
 
 /** Reset start screen to initial state */
-void start_screen_reset(void);
+void start_screen_reset(char *message);
 
 #endif

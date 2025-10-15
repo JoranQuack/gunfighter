@@ -6,15 +6,10 @@
 */
 
 #include "start_screen.h"
-#include "../fonts/font5x7_1.h"
 #include "game_comms.h"
 #include "led.h"
 #include "navswitch.h"
-#include "tinygl.h"
 #include <string.h>
-
-#define PACER_RATE 500
-#define MESSAGE_RATE 50
 
 static StartScreenState state;
 static bool opponent_ready;
@@ -45,9 +40,6 @@ bool start_screen_update(void) {
     }
   }
 
-  // Update display
-  tinygl_update();
-
   // Return true if both players are ready
   return (self_ready && opponent_ready);
 }
@@ -64,7 +56,6 @@ bool start_screen_handle_input(char *message) {
 
       //  show "READY"
       strcpy(message, "READY");
-      tinygl_text("READY");
 
       // Turn on blue LED (we only have LED1, so use that)
       led_set(LED1, true);
@@ -92,12 +83,11 @@ bool start_screen_handle_input(char *message) {
 
 StartScreenState start_screen_get_state(void) { return state; }
 
-void start_screen_reset(void) {
+void start_screen_reset(char *message) {
   state = START_SHOWING_START;
   opponent_ready = false;
   self_ready = false;
   led_set(LED1, false);
 
-  tinygl_clear();
-  tinygl_text("START");
+  strcpy(message, "START");
 }

@@ -155,5 +155,5 @@ void game_logic_restart_game(void) {
   game_state = Start;
   player_init(&player);
   bullet_manager_init(&bullet_manager);
-  start_screen_reset();
+  start_screen_reset(message);
 }
