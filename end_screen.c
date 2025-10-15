@@ -26,7 +26,7 @@ void end_screen_init(bool i_won) {
     // Flash LED
     led_set(LED1, true);
   } else {
-    snprintf(end_text, sizeof(end_text), "YOU LOSE :(");
+    snprintf(end_text, sizeof(end_text), "YOU LOSE :[");
     // Turn off LED
     led_set(LED1, false);
   }

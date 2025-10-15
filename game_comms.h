@@ -12,8 +12,8 @@
 #include <stddef.h>
 #include <stdint.h>
 
-/** Type of communication  */
-typedef enum { Ready, Go, BulletPos, Hit, Stop } CommType;
+/** Type of communication */
+typedef enum { Ready, Go, BulletPos, Hit } CommType;
 
 /** Initialize the communication module */
 void game_comms_init(void);
