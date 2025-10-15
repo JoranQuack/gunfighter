@@ -12,8 +12,9 @@
 #include <stdint.h>
 
 /** Initialize the score screen
-    @param my_score current player score */
-void score_screen_init(uint8_t my_score);
+    @param my_score current player score
+    @param i_won if the current player has won this round */
+void score_screen_init(uint8_t my_score, bool i_won);
 
 /** Update the score screen (call regularly)
     @return true if ready to transition back to game, false otherwise */

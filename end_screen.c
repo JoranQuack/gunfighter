@@ -14,9 +14,11 @@
 
 static bool restart_requested;
 static char end_text[32];
+static bool has_won;
 
 void end_screen_init(bool i_won) {
   restart_requested = false;
+  has_won = i_won;
 
   // Format end text
   if (i_won) {
@@ -29,10 +31,27 @@ void end_screen_init(bool i_won) {
     led_set(LED1, false);
   }
 
-  //  show end text
+  // show end text
   game_display_set_message(end_text);
 }
+
 bool end_screen_update(void) {
+  static bool led_on = false;
+  static uint8_t counter = 0;
+
+  if (led_on) {
+    led_set(LED1, true);
+  } else {
+    led_set(LED1, false);
+  }
+
+  if (counter > 50 && has_won) {
+    led_on = !led_on;
+    counter = 0;
+  } else {
+    counter++;
+  }
+
   tinygl_update();
   return restart_requested;
 }

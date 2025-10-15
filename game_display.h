@@ -15,8 +15,7 @@ void game_display_init(int rate);
     @param player pointer to player struct */
 void game_display_player(void);
 
-/** Display all bullets
-    @param manager pointer to bullet manager struct */
+/** Display all bullets */
 void game_display_bullets(void);
 
 /** Set the display to game mode */
