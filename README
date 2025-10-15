@@ -6,6 +6,10 @@ A two-player shooter game implemented in C for the ATmega32u2 microcontroller.
 - Joran Le Quellec (jle209)
 - Aiswarya Subash (asu106)
 
+### AI Declaration
+
+AI was used alongside researching to help debug the code, and GitHub Copilot Autocomplete was turned on at times during development.
+
 ## Game Description
 
 Real-time two-player shooter game where the two players control characters on opposite sides of the screen (with both IR interfaces facing each other on both screens). Players can move left and right and shoot bullets at each other. The first player to reach 10 points wins the game.
