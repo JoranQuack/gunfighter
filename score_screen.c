@@ -17,12 +17,14 @@ static uint32_t counter;
 
 void score_screen_init(uint8_t player_score) {
   my_score = player_score;
+  counter = 0;
 
   // Format score text
   snprintf(score_text, sizeof(score_text), "%d", my_score);
 
   // show scores
   game_display_set_message(score_text);
+
   // Turn off LED
   led_set(LED1, false);
 }
