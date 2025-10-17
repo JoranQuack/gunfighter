@@ -1,6 +1,6 @@
 # ENCE260-25 Project: Shooter Game
 
-A two-player shooter game implemented in C for the ATmega32u2 microcontroller.
+A two-player shooter game implemented in C for the ATmega32u2 microcontroller. This was inspired by the [Bandai Gunfighter game](https://www.youtube.com/watch?v=IRj2YiJJ10M).
 
 ## Authors
 - Joran Le Quellec (jle209)

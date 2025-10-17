@@ -1,7 +1,8 @@
 # File:   Makefile
-# Author: Put your name(s) and usercodes here
-# Date:   Put the date here
-# Descr:  Makefile for game
+# Author: Joran Le Quellec jl209
+#		  Aiswarya Subash  asu106
+# Date:   17/10/2025
+# Descr:  Makefile for shooter game, containing all required external and internal modules to run the program
 
 # Definitions.
 CC = avr-gcc
