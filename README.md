@@ -50,11 +50,27 @@ Players should hold each board with the IR interface facing away from them, and 
 └── README              # This file
 ```
 
+## Installation Instructions
+
+```bash
+# Clone required external modules repository
+git clone https://eng-git.canterbury.ac.nz/rmc84/ence260-ucfk4.git
+
+# Go to assignment directory
+cd assignment
+
+# Clone this repository
+git clone https://eng-git.canterbury.ac.nz/ence260-2025/Group212.git
+
+# Go to required repository to make the program
+cd Group212
+```
+
 ## Build Instructions
 
 ### Prerequisites
 - AVR GCC toolchain
-- AVR-specific drivers and utilities (included in `../../drivers` and `../../utils`)
+- AVR-specific drivers and utilities from cloned [ence260-ucfk4 repository](https://eng-git.canterbury.ac.nz/rmc84/ence260-ucfk4) (included in `/drivers`, `/utils`, and tinygl font modules included in `/fonts`)
 - DFU programmer for flashing to device
 
 ### Building the Project
