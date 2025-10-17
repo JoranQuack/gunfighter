@@ -3,8 +3,8 @@
     @author Aiswarya Subash  (asu106)
     @date   11/10/2025
     @brief  Bullet module for the shooter game. Manages bullet creation,
-   movement, and collision detection for both outgoing (player) and incoming
-   (opponent) bullets.
+            movement, and collision detection for both outgoing (player) and
+            incoming (opponent) bullets.
 */
 
 #ifndef BULLET_H

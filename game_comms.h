@@ -4,7 +4,8 @@
     @date   13/10/2025
     @brief  Communication module for the shooter game.
             Handles IR communication between two game devices for
-   synchronization, bullet transmission, hit detection, and ready-up signaling.
+            synchronization, bullet transmission, hit detection, and ready-up
+            signaling.
 */
 
 #ifndef GAME_COMMS_H
